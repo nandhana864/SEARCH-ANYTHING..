@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Anything</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #141E30, #243B55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.search-container {
+    text-align: center;
+    width: 420px;
+}
+
+.search-container h1 {
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    background: #00c6ff;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0096c7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="search-container">
+    <h1>Search Anything</h1>
+    <input type="text" id="search" placeholder="Search or type URL">
+    <button onclick="smartSearch()">Search</button>
+</div>
+
+<script>
+function smartSearch() {
+    let q = document.getElementById("search").value.trim();
+
+    if (q === "") {
+        alert("Please enter something");
+        return;
+    }
+
+    // URL detection
+    if (q.startsWith("http://") || q.startsWith("https://") || q.includes(".com")) {
+        if (!q.startsWith("http")) {
+            q = "https://" + q;
+        }
+        window.location.href = q;
+        return;
+    }
+
+    // Email detection
+    if (q.includes("@")) {
+        window.location.href = "mailto:" + q;
+        return;
+    }
+
+    // Phone number detection
+    if (!isNaN(q) && q.length >= 10) {
+        window.location.href = "tel:" + q;
+        return;
+    }
+
+    // Default → Google search
+    window.location.href =
+        "https://www.google.com/search?q=" + encodeURIComponent(q);
+}
+
+// Press Enter to search
+document.getElementById("search").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") smartSearch();
+});
+</script>
+
+</body>
+</html>
